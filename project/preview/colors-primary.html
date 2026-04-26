@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Inter', sans-serif; background: #fafafa; padding: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch { width: 80px; }
+  .swatch-color { height: 52px; border-radius: 8px; }
+  .swatch-label { font-size: 10px; margin-top: 4px; color: #555; font-weight: 500; }
+  .swatch-hex { font-size: 9px; color: #888; }
+  .group-label { font-size: 11px; font-weight: 600; color: #212121; text-transform: uppercase; letter-spacing: 0.06em; width: 100%; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+  <div class="swatch-row">
+    <div class="group-label">Primary</div>
+    <div class="swatch"><div class="swatch-color" style="background:#1565C0"></div><div class="swatch-label">Primary</div><div class="swatch-hex">#1565C0</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#1976D2"></div><div class="swatch-label">Primary 600</div><div class="swatch-hex">#1976D2</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#42A5F5"></div><div class="swatch-label">Primary 400</div><div class="swatch-hex">#42A5F5</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#BBDEFB"></div><div class="swatch-label">Primary 100</div><div class="swatch-hex">#BBDEFB</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#E3F2FD; border: 1px solid #e0e0e0;"></div><div class="swatch-label">Primary 50</div><div class="swatch-hex">#E3F2FD</div></div>
+
+    <div class="group-label" style="margin-top:8px">Secondary</div>
+    <div class="swatch"><div class="swatch-color" style="background:#2E7D32"></div><div class="swatch-label">Secondary</div><div class="swatch-hex">#2E7D32</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#388E3C"></div><div class="swatch-label">Secondary 600</div><div class="swatch-hex">#388E3C</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#66BB6A"></div><div class="swatch-label">Secondary 400</div><div class="swatch-hex">#66BB6A</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#C8E6C9; border: 1px solid #e0e0e0;"></div><div class="swatch-label">Secondary 100</div><div class="swatch-hex">#C8E6C9</div></div>
+
+    <div class="group-label" style="margin-top:8px">Accent</div>
+    <div class="swatch"><div class="swatch-color" style="background:#FF8F00"></div><div class="swatch-label">Accent</div><div class="swatch-hex">#FF8F00</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#FFB300"></div><div class="swatch-label">Accent 400</div><div class="swatch-hex">#FFB300</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#FFF8E1; border: 1px solid #e0e0e0;"></div><div class="swatch-label">Accent 50</div><div class="swatch-hex">#FFF8E1</div></div>
+  </div>
+</body>
+</html>

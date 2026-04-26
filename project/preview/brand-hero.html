@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Inter', sans-serif; }
+  .hero { position: relative; background: #0f172a; color: #fff; padding: 48px 32px; overflow: hidden; min-height: 200px; display: flex; align-items: center; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(15,23,42,.6), rgba(15,23,42,.9)); }
+  .hero-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; text-align: center; width: 100%; }
+  h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 10px; line-height: 1.1; }
+  p { font-size: 15px; color: rgba(255,255,255,.75); margin: 0 0 20px; line-height: 1.6; }
+  .search-pill { display: flex; align-items: center; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 9999px; padding: 8px 8px 8px 44px; position: relative; backdrop-filter: blur(4px); }
+  .search-icon { position: absolute; left: 16px; }
+  .search-input { flex: 1; background: none; border: none; outline: none; color: #fff; font-size: 13px; font-family: 'Inter', sans-serif; }
+  .search-input::placeholder { color: rgba(255,255,255,.45); }
+  .search-btn { background: #1565C0; color: #fff; border: none; border-radius: 9999px; padding: 6px 18px; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .popular { margin-top: 12px; font-size: 12px; color: rgba(255,255,255,.5); display: flex; gap: 10px; justify-content: center; }
+  .popular a { color: rgba(255,255,255,.65); text-decoration: underline; text-decoration-style: dotted; cursor: pointer; }
+  .popular a:hover { color: #fff; }
+  svg { width: 14px; height: 14px; stroke: rgba(255,255,255,.5); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <img class="hero-img" src="../assets/hero-bg.png" alt="">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Discover the World's Data</h1>
+      <p>The comprehensive platform for finding, sharing, and collaborating on datasets from global sources.</p>
+      <div class="search-pill">
+        <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input class="search-input" placeholder="Search for datasets, topics, or publishers...">
+        <button class="search-btn">Search</button>
+      </div>
+      <div class="popular">
+        <span>Popular:</span>
+        <a>Climate</a><a>Finance</a><a>Healthcare</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

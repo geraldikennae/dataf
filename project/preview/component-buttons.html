@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Inter', sans-serif; background: #fafafa; padding: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
+  .btn-primary { background: #1565C0; color: #fff; padding: 8px 16px; border-radius: 6px; box-shadow: 0 4px 6px -1px rgba(21,101,192,.2); }
+  .btn-primary:hover { background: #1255a8; }
+  .btn-outline { background: transparent; color: #212121; padding: 8px 16px; border-radius: 6px; border: 1px solid #e2e8f0; }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-ghost { background: transparent; color: #212121; padding: 8px 16px; border-radius: 6px; }
+  .btn-ghost:hover { background: #f1f5f9; }
+  .btn-secondary { background: #2E7D32; color: #fff; padding: 8px 16px; border-radius: 6px; }
+  .btn-destructive { background: #EF4444; color: #fff; padding: 8px 16px; border-radius: 6px; }
+  .btn-pill { background: #1565C0; color: #fff; padding: 8px 20px; border-radius: 9999px; }
+  .btn-lg { padding: 12px 24px; font-size: 15px; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-icon { padding: 8px; border-radius: 6px; background: transparent; border: 1px solid #e2e8f0; }
+  .divider { width: 100%; height: 1px; background: #e2e8f0; margin: 4px 0; }
+  svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+  <button class="btn-primary btn-lg">
+    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download (2.3 GB)
+  </button>
+  <button class="btn-primary">Sign In</button>
+  <button class="btn-secondary">Publish</button>
+  <button class="btn-destructive">Delete</button>
+  <div class="divider"></div>
+  <button class="btn-outline">
+    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    4.8
+  </button>
+  <button class="btn-outline">View All →</button>
+  <button class="btn-ghost">Your Work</button>
+  <button class="btn-ghost">Filters</button>
+  <button class="btn-icon">
+    <svg viewBox="0 0 24 24" style="width:16px;height:16px"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+  </button>
+  <div class="divider"></div>
+  <button class="btn-pill btn-sm">Search</button>
+  <button class="btn-primary btn-sm">New Notebook</button>
+  <button class="btn-outline btn-sm">Host a Competition</button>
+  <!-- disabled state -->
+  <button class="btn-primary" style="opacity:0.5;cursor:not-allowed" disabled>
+    <svg viewBox="0 0 24 24" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+    Signing in...
+  </button>
+  <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</body>
+</html>

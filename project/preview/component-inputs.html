@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Inter', sans-serif; background: #fafafa; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  label { font-size: 12px; font-weight: 500; color: #212121; display: block; margin-bottom: 4px; }
+  input, textarea { font-family: 'Inter', sans-serif; font-size: 13px; width: 100%; box-sizing: border-box; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px; background: #fff; color: #212121; outline: none; transition: border-color .15s; }
+  input:focus, textarea:focus { border-color: #1565C0; box-shadow: 0 0 0 3px rgba(21,101,192,.12); }
+  input.with-icon { padding-left: 36px; }
+  .input-wrap { position: relative; }
+  .input-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); }
+  svg { width: 14px; height: 14px; stroke: #94a3b8; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .input-pill { border-radius: 9999px; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,.2); color: #fff; }
+  .input-pill::placeholder { color: rgba(255,255,255,.5); }
+  .pill-wrap { background: #0f172a; padding: 14px 16px; border-radius: 8px; }
+  .muted { color: #64748b; font-size: 11px; margin-top: 2px; }
+  .row { display: flex; gap: 8px; }
+  .hint-error { font-size: 11px; color: #ef4444; margin-top: 3px; }
+  input.error { border-color: #ef4444; }
+</style>
+</head>
+<body>
+  <!-- Default search -->
+  <div>
+    <label>Search</label>
+    <div class="input-wrap">
+      <span class="input-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      <input class="with-icon" placeholder="Search for datasets, topics, or publishers..." style="max-width:340px">
+    </div>
+  </div>
+
+  <!-- Hero pill search -->
+  <div class="pill-wrap" style="max-width:360px">
+    <div class="input-wrap">
+      <span class="input-icon"><svg viewBox="0 0 24 24" style="stroke:#94a3b8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      <input class="with-icon input-pill" placeholder="Search for datasets, topics, or publishers...">
+    </div>
+  </div>
+
+  <!-- Email + Password row -->
+  <div class="row" style="max-width:360px">
+    <div style="flex:1">
+      <label>Email</label>
+      <input type="email" placeholder="name@example.com">
+    </div>
+  </div>
+  <div style="max-width:360px">
+    <label>Password</label>
+    <input type="password" placeholder="••••••••">
+    <div class="muted">Must be at least 8 characters</div>
+  </div>
+
+  <!-- Error state -->
+  <div style="max-width:360px">
+    <label>Email</label>
+    <input class="error" type="email" value="not-an-email">
+    <div class="hint-error">Please enter a valid email address.</div>
+  </div>
+</body>
+</html>

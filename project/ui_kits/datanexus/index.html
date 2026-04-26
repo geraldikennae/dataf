@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataNexus — UI Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--fg); transition: background .2s, color .2s; }
+  a { color: inherit; text-decoration: none; }
+  input, button, select, textarea { font-family: inherit; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* CSS vars — light mode */
+  :root {
+    --primary:       #1565C0;
+    --primary-light: #e3f2fd;
+    --secondary:     #2E7D32;
+    --accent:        #FF8F00;
+    --bg:            #fafafa;
+    --bg-card:       #ffffff;
+    --bg-muted:      #f1f5f9;
+    --fg:            #212121;
+    --fg-muted:      #64748b;
+    --fg-subtle:     #94a3b8;
+    --border:        #e2e8f0;
+    --radius:        8px;
+  }
+  /* Dark mode */
+  .dark {
+    --bg:      #171717;
+    --bg-card: #262626;
+    --bg-muted:#1e293b;
+    --fg:      #f5f5f5;
+    --fg-muted:#94a3b8;
+    --fg-subtle:#64748b;
+    --border:  #334155;
+    --primary-light: rgba(21,101,192,.2);
+  }
+
+  /* Footer */
+  .dn-footer { border-top: 1px solid var(--border); background: var(--bg-muted); padding: 40px 24px 32px; }
+  .dn-footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 32px; }
+  .dn-footer h4 { font-weight: 700; font-size: 14px; margin-bottom: 8px; color: var(--fg); }
+  .dn-footer p { font-size: 12px; color: var(--fg-muted); line-height: 1.6; }
+  .dn-footer h5 { font-size: 12px; font-weight: 600; margin-bottom: 10px; color: var(--fg); }
+  .dn-footer ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .dn-footer ul li a { font-size: 12px; color: var(--fg-muted); }
+  .dn-footer ul li a:hover { color: var(--primary); }
+  .dn-footer-copy { max-width: 1100px; margin: 24px auto 0; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 11px; color: var(--fg-subtle); }
+
+  @media (max-width: 640px) { .dn-footer-inner { grid-template-columns: 1fr 1fr; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes blink { 50% { border-color: transparent; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Load components in dependency order -->
+<script type="text/babel" src="DatasetCard.jsx"></script>
+<script type="text/babel" src="Navbar.jsx"></script>
+<script type="text/babel" src="HomePage.jsx"></script>
+<script type="text/babel" src="SearchPage.jsx"></script>
+<script type="text/babel" src="DatasetDetailPage.jsx"></script>
+<script type="text/babel" src="CompetitionsPage.jsx"></script>
+<script type="text/babel" src="NotebooksPage.jsx"></script>
+<script type="text/babel" src="NotebookDetailPage.jsx"></script>
+<script type="text/babel" src="LoginPage.jsx"></script>
+<script type="text/babel" src="ModelsPage.jsx"></script>
+<script type="text/babel" src="DiscussionsPage.jsx"></script>
+<script type="text/babel" src="CrawlerPage.jsx"></script>
+<script type="text/babel" src="ApiDocsPage.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useCallback } = React;
+
+/* ── Persistent state helpers ── */
+const getLS = (k, d) => { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : d; } catch { return d; } };
+const setLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+/* ── Footer ── */
+function Footer() {
+  const cols = {
+    Platform:  ['Explore', 'Publish', 'API', 'Pricing'],
+    Resources: ['Documentation', 'Community', 'Blog', 'Help Center'],
+    Legal:     ['Privacy Policy', 'Terms of Service', 'Data License'],
+  };
+  return React.createElement('footer', { className: 'dn-footer' },
+    React.createElement('div', { className: 'dn-footer-inner' },
+      React.createElement('div', null,
+        React.createElement('h4', null, 'DataNexus'),
+        React.createElement('p', null, 'The global platform for discovering, sharing, and collaborating on datasets.')
+      ),
+      Object.entries(cols).map(([title, links]) =>
+        React.createElement('div', { key: title },
+          React.createElement('h5', null, title),
+          React.createElement('ul', null, links.map(l => React.createElement('li', { key: l }, React.createElement('a', { href: '#' }, l))))
+        )
+      )
+    ),
+    React.createElement('div', { className: 'dn-footer-copy' }, '© 2025 DataNexus Inc. All rights reserved.')
+  );
+}
+
+/* ── Dark mode toggle button ── */
+function DarkToggle({ dark, setDark }) {
+  return React.createElement('button', {
+    onClick: () => setDark(d => !d),
+    title: dark ? 'Switch to light mode' : 'Switch to dark mode',
+    style: {
+      position: 'fixed', bottom: 20, right: 20, zIndex: 999,
+      width: 40, height: 40, borderRadius: 9999,
+      background: dark ? '#334155' : '#fff',
+      border: '1px solid ' + (dark ? '#475569' : '#e2e8f0'),
+      boxShadow: '0 2px 8px rgba(0,0,0,.15)',
+      cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      transition: 'all .2s',
+    }
+  },
+    dark
+      ? React.createElement('svg', { viewBox: '0 0 24 24', width: 16, height: 16, stroke: '#f1f5f9', fill: 'none', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
+          React.createElement('circle', { cx: 12, cy: 12, r: 5 }),
+          React.createElement('line', { x1: 12, y1: 1, x2: 12, y2: 3 }),
+          React.createElement('line', { x1: 12, y1: 21, x2: 12, y2: 23 }),
+          React.createElement('line', { x1: 4.22, y1: 4.22, x2: 5.64, y2: 5.64 }),
+          React.createElement('line', { x1: 18.36, y1: 18.36, x2: 19.78, y2: 19.78 }),
+          React.createElement('line', { x1: 1, y1: 12, x2: 3, y2: 12 }),
+          React.createElement('line', { x1: 21, y1: 12, x2: 23, y2: 12 }),
+          React.createElement('line', { x1: 4.22, y1: 19.78, x2: 5.64, y2: 18.36 }),
+          React.createElement('line', { x1: 18.36, y1: 5.64, x2: 19.78, y2: 4.22 })
+        )
+      : React.createElement('svg', { viewBox: '0 0 24 24', width: 16, height: 16, stroke: '#475569', fill: 'none', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
+          React.createElement('path', { d: 'M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z' })
+        )
+  );
+}
+
+/* ── App ── */
+function App() {
+  const [page, setPage]   = useState(() => getLS('dn-page', 'home'));
+  const [dark, setDark]   = useState(() => getLS('dn-dark', false));
+
+  /* Persist page + dark mode, scroll to top on nav */
+  useEffect(() => { setLS('dn-page', page); window.scrollTo({ top: 0, behavior: 'instant' }); }, [page]);
+  useEffect(() => {
+    setLS('dn-dark', dark);
+    document.body.classList.toggle('dark', dark);
+  }, [dark]);
+
+  /* Restore dark class on mount */
+  useEffect(() => { if (dark) document.body.classList.add('dark'); }, []);
+
+  /* ── Route resolution ── */
+  const isNotebookDetail = page.startsWith('notebook-');
+  const notebookId       = isNotebookDetail ? parseInt(page.split('-')[1]) : null;
+  const isDatasetDetail  = page.startsWith('dataset-');
+  const datasetId        = isDatasetDetail  ? parseInt(page.split('-')[1]) : null;
+  const isLoginPage      = page === 'login';
+  const isFullscreen     = isNotebookDetail; // notebook editor is full-screen, no nav/footer
+
+  const nav = (p) => setPage(p);
+
+  let content;
+  switch (true) {
+    case page === 'home':          content = React.createElement(HomePage,           { setPage: nav }); break;
+    case page === 'search':        content = React.createElement(SearchPage,          { setPage: nav }); break;
+    case isDatasetDetail:          content = React.createElement(DatasetDetailPage,   { datasetId, setPage: nav }); break;
+    case page === 'competitions':  content = React.createElement(CompetitionsPage,    { setPage: nav }); break;
+    case page === 'notebooks':     content = React.createElement(NotebooksPage,       { setPage: nav }); break;
+    case isNotebookDetail:         content = React.createElement(NotebookDetailPage,  { notebookId, setPage: nav }); break;
+    case page === 'models':        content = React.createElement(ModelsPage,          { setPage: nav }); break;
+    case page === 'discussions':   content = React.createElement(DiscussionsPage,     { setPage: nav }); break;
+    case page === 'crawler':       content = React.createElement(CrawlerPage,         { setPage: nav }); break;
+    case page === 'api-docs':      content = React.createElement(ApiDocsPage,         { setPage: nav }); break;
+    case page === 'login':         content = React.createElement(LoginPage,           { setPage: nav }); break;
+    default:                       content = React.createElement(HomePage,            { setPage: nav });
+  }
+
+  return React.createElement('div', { style: { display: 'flex', flexDirection: 'column', minHeight: '100vh', background: 'var(--bg)', color: 'var(--fg)' } },
+    !isFullscreen && React.createElement(Navbar, { page, setPage: nav, dark }),
+    React.createElement('main', { style: { flex: 1 } }, content),
+    !isFullscreen && !isLoginPage && React.createElement(Footer),
+    React.createElement(DarkToggle, { dark, setDark })
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+</body>
+</html>

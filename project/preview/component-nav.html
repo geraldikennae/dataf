@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Inter', sans-serif; background: #f1f5f9; padding: 0; }
+  nav { background: rgba(250,250,250,0.95); border-bottom: 1px solid #e2e8f0; backdrop-filter: blur(8px); }
+  .nav-inner { display: flex; align-items: center; height: 56px; padding: 0 20px; gap: 4px; }
+  .logo { display: flex; align-items: center; gap: 6px; margin-right: 16px; text-decoration: none; }
+  .logo-icon { background: #1565C0; color: #fff; padding: 5px; border-radius: 6px; display: flex; }
+  .logo-text { font-weight: 700; font-size: 16px; color: #212121; }
+  .nav-item { display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 6px; font-size: 13px; color: #475569; cursor: pointer; border: none; background: none; font-family: inherit; transition: background .15s; }
+  .nav-item:hover { background: #f1f5f9; }
+  .nav-item.active { background: rgba(255,143,0,.1); color: #212121; }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .divider { width: 1px; height: 20px; background: #e2e8f0; }
+  .bell-btn { position: relative; background: none; border: none; padding: 6px; border-radius: 6px; cursor: pointer; }
+  .bell-dot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; background: #FF8F00; border-radius: 50%; }
+  .sign-in { background: #1565C0; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; }
+  svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .search-wrap { position: relative; flex: 1; max-width: 200px; }
+  .search-input { width: 100%; padding: 6px 10px 6px 30px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 12px; background: rgba(241,245,249,.5); font-family: inherit; box-sizing: border-box; }
+  .search-icon { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="#">
+        <div class="logo-icon"><svg viewBox="0 0 24 24" style="stroke:#fff;width:16px;height:16px"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
+        <span class="logo-text">DataNexus</span>
+      </a>
+      <div class="search-wrap">
+        <span class="search-icon"><svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:#94a3b8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input class="search-input" placeholder="Search...">
+      </div>
+      <button class="nav-item"><svg viewBox="0 0 24 24"><polyline points="8 17 3 12 8 7"/><path d="M21 12H3"/><polyline points="16 7 21 12 16 17"/><polyline points="8 17 3 12 8 7"/></svg>Competitions</button>
+      <button class="nav-item active"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>Datasets</button>
+      <button class="nav-item"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Models</button>
+      <button class="nav-item"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code</button>
+      <button class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Discuss</button>
+      <div class="nav-right">
+        <div class="divider"></div>
+        <button class="bell-btn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><div class="bell-dot"></div></button>
+        <button class="sign-in">Sign In</button>
+      </div>
+    </div>
+  </nav>
+</body>
+</html>

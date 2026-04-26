@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Inter', sans-serif; background: #fafafa; padding: 20px; color: #212121; }
+  .grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .block { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .radius-box { background: #1565c0; opacity: 0.15; width: 52px; height: 52px; border: 2px solid #1565c0; }
+  .label { font-size: 9px; color: #64748b; font-weight: 500; text-align: center; }
+  .value { font-size: 9px; color: #94a3b8; }
+  .section { font-size: 11px; font-weight: 600; color: #212121; text-transform: uppercase; letter-spacing: 0.06em; width: 100%; margin: 8px 0 4px; }
+</style>
+</head>
+<body>
+  <div class="section">Border Radius</div>
+  <div class="grid">
+    <div class="block"><div class="radius-box" style="border-radius:0px"></div><div class="label">none</div><div class="value">0</div></div>
+    <div class="block"><div class="radius-box" style="border-radius:2px"></div><div class="label">sm</div><div class="value">2px</div></div>
+    <div class="block"><div class="radius-box" style="border-radius:4px"></div><div class="label">md</div><div class="value">4px (default)</div></div>
+    <div class="block"><div class="radius-box" style="border-radius:8px"></div><div class="label">lg</div><div class="value">8px / cards</div></div>
+    <div class="block"><div class="radius-box" style="border-radius:12px"></div><div class="label">xl</div><div class="value">12px</div></div>
+    <div class="block"><div class="radius-box" style="border-radius:9999px;width:52px;height:28px"></div><div class="label">full</div><div class="value">pill</div></div>
+  </div>
+
+  <div class="section" style="margin-top:16px">Spacing Scale (4pt grid)</div>
+  <div style="display:flex;align-items:flex-end;gap:8px;margin-top:4px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#1565c0;opacity:.25;width:4px;height:4px"></div><div class="value" style="font-size:8px">1/4px</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#1565c0;opacity:.35;width:8px;height:8px"></div><div class="value" style="font-size:8px">2/8px</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#1565c0;opacity:.4;width:12px;height:12px"></div><div class="value" style="font-size:8px">3/12px</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#1565c0;opacity:.45;width:16px;height:16px"></div><div class="value" style="font-size:8px">4/16px</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#1565c0;opacity:.5;width:24px;height:24px"></div><div class="value" style="font-size:8px">6/24px</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#1565c0;opacity:.55;width:32px;height:32px"></div><div class="value" style="font-size:8px">8/32px</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#1565c0;opacity:.6;width:48px;height:48px"></div><div class="value" style="font-size:8px">12/48px</div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="background:#1565c0;opacity:.65;width:64px;height:64px"></div><div class="value" style="font-size:8px">16/64px</div></div>
+  </div>
+</body>
+</html>

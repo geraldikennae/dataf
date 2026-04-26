@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'JetBrains Mono', monospace; background: #fafafa; padding: 20px; color: #212121; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+  .label { font-size: 9px; color: #94a3b8; width: 80px; font-family: 'JetBrains Mono'; }
+  .badge { background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+  .badge-green { background: #c8e6c9; color: #2e7d32; }
+  .badge-purple { background: #f3e5f5; color: #7b1fa2; }
+  .badge-yellow { background: #fff9c4; color: #f57f17; }
+</style>
+</head>
+<body>
+  <div class="row"><div class="label">format badge</div><span class="badge">SQL</span><span class="badge badge-green">CSV</span><span class="badge badge-purple">Parquet</span><span class="badge badge-yellow">JSON</span></div>
+  <div class="row"><div class="label">size label</div><span style="font-size:12px;font-weight:500">2.3 GB</span></div>
+  <div class="row"><div class="label">api snippet</div><span style="font-size:12px;color:#64748b">GET /api/v1/datasets/climate-2024</span></div>
+  <div class="row"><div class="label">column type</div><span style="font-size:11px;background:#f1f5f9;padding:2px 6px;border-radius:4px;color:#475569">INTEGER</span><span style="font-size:11px;background:#f1f5f9;padding:2px 6px;border-radius:4px;color:#475569;margin-left:6px">VARCHAR</span><span style="font-size:11px;background:#f1f5f9;padding:2px 6px;border-radius:4px;color:#475569;margin-left:6px">TIMESTAMP</span></div>
+  <div class="row"><div class="label">lang badge</div><span style="font-size:11px;background:#f1f5f9;padding:2px 8px;border-radius:4px;color:#475569">Python</span><span style="font-size:11px;background:#f1f5f9;padding:2px 8px;border-radius:4px;color:#475569;margin-left:6px">R</span></div>
+</body>
+</html>

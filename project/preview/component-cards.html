@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Inter', sans-serif; background: #f1f5f9; padding: 20px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; width: 300px; display: flex; flex-direction: column; border-left: 4px solid transparent; transition: all 0.2s; }
+  .card:hover { border-left-color: #1565C0; box-shadow: 0 10px 15px -3px rgba(0,0,0,.08); transform: translateY(-4px); }
+  .card-header { padding: 14px 14px 8px; }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; }
+  .format-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 4px; background: #bbdefb; color: #1565c0; }
+  .date { font-size: 10px; color: #94a3b8; display: flex; align-items: center; gap: 3px; }
+  .card-title { font-size: 14px; font-weight: 600; line-height: 1.35; margin: 8px 0 2px; }
+  .card-author { font-size: 11px; color: #64748b; }
+  .card-author span { color: #212121; font-weight: 500; }
+  .card-body { padding: 6px 14px 10px; flex: 1; }
+  .card-desc { font-size: 12px; color: #64748b; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .tag { font-size: 10px; background: #f1f5f9; color: #64748b; padding: 2px 8px; border-radius: 9999px; }
+  .card-footer { padding: 8px 14px; background: rgba(241,245,249,.5); border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #94a3b8; }
+  .card-footer-stats { display: flex; gap: 12px; }
+  .stat { display: flex; align-items: center; gap: 3px; }
+  svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .size { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-meta">
+        <span class="format-badge">CSV</span>
+        <span class="date"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Jan 12, 2025</span>
+      </div>
+      <div class="card-title">Global Climate Change Dataset 2024</div>
+      <div class="card-author">by <span>NASA Earth Data</span></div>
+    </div>
+    <div class="card-body">
+      <div class="card-desc">Comprehensive climate measurements from 10,000 stations worldwide covering temperature, precipitation, and atmospheric data since 1950.</div>
+      <div class="tags">
+        <span class="tag">#climate</span>
+        <span class="tag">#environment</span>
+        <span class="tag">#nasa</span>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-footer-stats">
+        <div class="stat"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>24,831</div>
+        <div class="stat"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>89,204</div>
+      </div>
+      <div class="size">4.2 GB</div>
+    </div>
+  </div>
+</body>
+</html>
